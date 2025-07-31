@@ -1,0 +1,39 @@
+{
+  "name": "topmate-testimonial-posters",
+  "version": "1.0.0",
+  "description": "Remotion template for generating testimonial posters for Topmate users",
+  "main": "index.js",
+  "scripts": {
+    "start": "remotion preview src/index.ts",
+    "build": "remotion render src/index.ts TestimonialPoster out/video.mp4",
+    "build:poster": "remotion render src/index.ts TestimonialPoster out/poster.png --image-format=png",
+    "upgrade": "remotion upgrade",
+    "clean": "rm -rf out node_modules package-lock.json && npm install"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/topmate/testimonial-posters.git"
+  },
+  "keywords": [
+    "remotion",
+    "video",
+    "poster",
+    "testimonial",
+    "topmate"
+  ],
+  "author": "Topmate Team",
+  "license": "MIT",
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "remotion": "^4.0.329",
+    "@remotion/cli": "^4.0.329",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "typescript": "^5.0.0"
+  },
+  "packageManager": "npm@9.0.0"
+} 
