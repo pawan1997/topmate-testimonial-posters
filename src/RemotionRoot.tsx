@@ -4,9 +4,11 @@ import {
   delayRender,
 } from 'remotion';
 import {TestimonialPoster} from './TestimonialPoster';
-import {AnnouncementPoster} from './AnnouncementPoster';
-import {PinkFloydPoster} from './PinkFloydPoster';
+import {StaticBackgroundPoster} from './StaticBackgroundPoster';
+import {Aug25Top01} from './Aug25Top01';
+import { IMAGES, POSTER_DIMENSIONS } from './constants';
 import {z} from 'zod';
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
@@ -33,107 +35,65 @@ export const RemotionRoot: React.FC = () => {
         }}
       />
       <Composition
-        id="AnnouncementPoster"
-        component={AnnouncementPoster as React.ComponentType<unknown> as React.ComponentType<Record<string, unknown>>}
+        id="StaticBackgroundPoster"
+        component={StaticBackgroundPoster as React.ComponentType<unknown> as React.ComponentType<Record<string, unknown>>}
         durationInFrames={1}
         fps={30}
-        width={1200}
-        height={800}
+        width={POSTER_DIMENSIONS.WIDTH}
+        height={POSTER_DIMENSIONS.HEIGHT}
         schema={z.object({
-          // Profile Information
-          profileImageUrl: z.string().optional().describe('URL for the profile image (optional)'),
-          displayName: z.string().describe('The display name of the person'),
-          userProfileLink: z.string().describe('The user profile link (e.g., topmate.io/username)'),
+          // Profile Information (DYNAMIC - only this changes)
+          profileImageUrl: z.string().optional().describe('URL for the profile image - will be positioned at exact size as reference (459x459px in 1200x1200 canvas)'),
+          displayName: z.string().optional().describe('The display name of the person - used for initials if no image provided'),
           
-          // Content
-          mainTitle: z.string().describe('The main title (e.g., Let\'s Connect)'),
-          bulletPoints: z.array(z.string()).describe('Array of bullet points for services or offerings'),
-          
-          // Styling
-          backgroundColor: z.string().describe('Background color of the poster'),
-          contentBoxColor: z.string().describe('Color of the content boxes'),
-          accentColor: z.string().describe('Accent color for highlights and borders'),
-          textColor: z.string().describe('Primary text color'),
+          // Background image path
+          backgroundImagePath: z.string().optional().describe('Path to the background image file (your Aug top 0.1% image)'),
           
           // Layout Options
-          showProfileImage: z.boolean().optional().describe('Whether to show the profile image section'),
-          showBulletPoints: z.boolean().optional().describe('Whether to show the bullet points section'),
-          showCallToAction: z.boolean().optional().describe('Whether to show the call to action section'),
+          showProfileImage: z.boolean().optional().describe('Whether to show the profile image - positioned at 61.75% left, 23.5% top with 38.25% size'),
         })}
         defaultProps={{
-          // Profile Information
-          displayName: "Dr. Aditi Paul",
-          userProfileLink: "topmate.io/draditipaul",
+          // Profile Information - only dynamic element
+          profileImageUrl: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face",
+          displayName: "Your Name",
           
-          // Content
-          mainTitle: "Let's Connect",
-          bulletPoints: [
-            "30 min Clarity Call with Aditi Paul",
-            "30 min Clarity Call with Aditi Paul",
-            "30 min Clarity Call with Aditi Paul"
-          ],
-          
-          // Styling - Exact colors from the Canva image
-          backgroundColor: "#E74C3C", // Red background
-          contentBoxColor: "#F5F0E8", // Light cream/beige
-          accentColor: "#C0392B", // Darker red
-          textColor: "#2C2C2C", // Dark text
+          // Background image - Cloudinary URL
+          backgroundImagePath: IMAGES.AUG_TOP_BACKGROUND,
           
           // Layout Options
-          showProfileImage: true,
-          showBulletPoints: true,
-          showCallToAction: true
+          showProfileImage: true
         }}
       />
       <Composition
-        id="PinkFloydPoster"
-        component={PinkFloydPoster as React.ComponentType<unknown> as React.ComponentType<Record<string, unknown>>}
+        id="Aug25Top01"
+        component={Aug25Top01 as React.ComponentType<unknown> as React.ComponentType<Record<string, unknown>>}
         durationInFrames={1}
         fps={30}
-        width={1200}
-        height={800}
+        width={POSTER_DIMENSIONS.WIDTH}
+        height={POSTER_DIMENSIONS.HEIGHT}
         schema={z.object({
-          // Profile Information
-          profileImageUrl: z.string().optional().describe('URL for the profile image (optional)'),
-          displayName: z.string().optional().describe('The display name of the person'),
-          userProfileLink: z.string().optional().describe('The user profile link (e.g., topmate.io/username)'),
+          // Profile Information (DYNAMIC - only this changes)
+          profileImageUrl: z.string().optional().describe('URL for the profile image - will be positioned at exact size as reference (459x459px in 1200x1200 canvas)'),
+          displayName: z.string().optional().describe('The display name of the person - used for initials if no image provided'),
           
-          // Content
-          mainTitle: z.string().optional().describe('The main title (e.g., My August Highlights)'),
-          subtitle: z.string().optional().describe('The subtitle (e.g., on topmate)'),
-          achievementText: z.string().optional().describe('Achievement description text'),
-          
-          // Styling
-          backgroundColor: z.string().optional().describe('Background color of the poster'),
-          accentColor: z.string().optional().describe('Accent color for highlights'),
-          textColor: z.string().optional().describe('Primary text color'),
+          // Background image path
+          backgroundImagePath: z.string().optional().describe('Path to the background image file (your Aug top 0.1% image)'),
           
           // Layout Options
-          showProfileImage: z.boolean().optional().describe('Whether to show the profile image section'),
-          showFlowerBouquet: z.boolean().optional().describe('Whether to show the flower bouquet illustration'),
-          showTopmateLogo: z.boolean().optional().describe('Whether to show the topmate logo'),
+          showProfileImage: z.boolean().optional().describe('Whether to show the profile image - positioned at 61.75% left, 23.5% top with 38.25% size'),
         })}
         defaultProps={{
-          // Profile Information
+          // Profile Information - only dynamic element
+          profileImageUrl: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face",
           displayName: "Your Name",
-          userProfileLink: "topmate.io/yourprofile",
           
-          // Content
-          mainTitle: "My August Highlights",
-          subtitle: "on topmate",
-          achievementText: "Got 5/5 rating on every booking",
-          
-          // Styling - Pink Floyd theme
-          backgroundColor: "#f28cbb", // Pink from the original
-          accentColor: "#141414", // Dark text
-          textColor: "#141414", // Dark text
+          // Background image - Cloudinary URL
+          backgroundImagePath: IMAGES.AUG_TOP_BACKGROUND,
           
           // Layout Options
-          showProfileImage: true,
-          showFlowerBouquet: true,
-          showTopmateLogo: true
+          showProfileImage: true
         }}
       />
     </>
   );
-}; 
+};
