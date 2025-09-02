@@ -4,9 +4,15 @@
   "description": "Remotion template for generating testimonial posters for Topmate users",
   "main": "index.js",
   "scripts": {
-    "start": "remotion preview src/index.ts",
+    "start": "remotion studio src/index.ts",
+    "start:stable": "node --max-old-space-size=4096 ./node_modules/.bin/remotion studio src/index.ts",
+    "start:auto": "node scripts/start-stable.js",
+    "start:windows": "start-remotion.bat",
+    "start:simple": "start-simple.bat",
     "build": "remotion render src/index.ts TestimonialPoster out/video.mp4",
     "build:poster": "remotion render src/index.ts TestimonialPoster out/poster.png --image-format=png",
+    "build:announcement": "node scripts/generate-announcement-poster.js",
+    "build:pink-floyd": "node scripts/generate-pink-floyd-poster.js",
     "upgrade": "remotion upgrade",
     "clean": "rm -rf out node_modules package-lock.json && npm install"
   },

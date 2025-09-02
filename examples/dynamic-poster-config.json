@@ -1,0 +1,96 @@
+{
+  "examples": {
+    "basic-profile": {
+      "description": "Basic profile with just name and link",
+      "config": {
+        "displayName": "John Doe",
+        "userProfileLink": "topmate.io/johndoe",
+        "mainTitle": "Let's Connect",
+        "backgroundColor": "#FF6B35",
+        "contentBoxColor": "#F4E4D6",
+        "accentColor": "#E74C3C",
+        "textColor": "#2C3E50"
+      }
+    },
+    "with-profile-image": {
+      "description": "Profile with custom image URL",
+      "config": {
+        "profileImageUrl": "https://example.com/profile-photo.jpg",
+        "displayName": "Dr. Sarah Wilson",
+        "userProfileLink": "topmate.io/drsarahwilson",
+        "mainTitle": "Let's Connect",
+        "bulletPoints": [
+          "30 min Consultation",
+          "Expert Advice",
+          "Professional Guidance"
+        ],
+        "backgroundColor": "#2E86AB",
+        "contentBoxColor": "#E8F4F8",
+        "accentColor": "#A23B72",
+        "textColor": "#2C3E50"
+      }
+    },
+    "minimal-layout": {
+      "description": "Minimal layout with only essential elements",
+      "config": {
+        "displayName": "Alex Chen",
+        "userProfileLink": "topmate.io/alexchen",
+        "mainTitle": "Let's Connect",
+        "showBulletPoints": false,
+        "backgroundColor": "#6B48FF",
+        "contentBoxColor": "#F0EDFF",
+        "accentColor": "#FF6B6B",
+        "textColor": "#2C3E50"
+      }
+    },
+    "custom-colors": {
+      "description": "Custom color scheme",
+      "config": {
+        "displayName": "Maria Rodriguez",
+        "userProfileLink": "topmate.io/mariarodriguez",
+        "mainTitle": "Let's Connect",
+        "bulletPoints": [
+          "Wellness Session",
+          "Health Consultation",
+          "Lifestyle Planning"
+        ],
+        "backgroundColor": "#00B894",
+        "contentBoxColor": "#E8F8F5",
+        "accentColor": "#F39C12",
+        "textColor": "#2C3E50"
+      }
+    },
+    "full-customization": {
+      "description": "Full customization with all options",
+      "config": {
+        "profileImageUrl": "https://example.com/custom-photo.jpg",
+        "displayName": "Dr. Michael Brown",
+        "userProfileLink": "topmate.io/drmichaelbrown",
+        "mainTitle": "Professional Consultation",
+        "bulletPoints": [
+          "1 hour Strategy Session",
+          "Business Development",
+          "Market Analysis",
+          "Growth Planning"
+        ],
+        "backgroundColor": "#8E44AD",
+        "contentBoxColor": "#F4ECF7",
+        "accentColor": "#E67E22",
+        "textColor": "#2C3E50",
+        "showProfileImage": true,
+        "showBulletPoints": true,
+        "showCallToAction": true
+      }
+    }
+  },
+  "usage": {
+    "description": "How to use this configuration",
+    "steps": [
+      "1. Copy the desired config object",
+      "2. Replace placeholder values with your data",
+      "3. Use with Remotion render command",
+      "4. Or modify the generate-announcement-poster.js script"
+    ],
+    "renderCommand": "npx remotion render src/index.ts AnnouncementPoster out/my-poster --props='{\"displayName\":\"Your Name\",\"userProfileLink\":\"topmate.io/yourprofile\"}' --frames=0-0 --sequence"
+  }
+}
