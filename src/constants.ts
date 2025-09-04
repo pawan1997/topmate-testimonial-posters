@@ -7,6 +7,15 @@ export const IMAGES = {
   // New background image for Aug Top 1%
   AUG_TOP_1_BACKGROUND: 'https://res.cloudinary.com/topmate/image/upload/v1756818888/aug_25_recap/Aug_top_1_fkbtkc.png',
   
+  // New background image for Aug Top 5%
+  AUG_TOP_5_BACKGROUND: 'https://res.cloudinary.com/topmate/image/upload/v1756818887/aug_25_recap/Aug_top_5_mxtyrm.png',
+  
+  // New background image for Aug Streak
+  AUG_STREAK_BACKGROUND: 'https://res.cloudinary.com/topmate/image/upload/v1756818888/aug_25_recap/Aug_Steak_yxaucf.png',
+  
+  // New background image for Perfectly Rated
+  AUG_PERFECT_BACKGROUND: 'https://res.cloudinary.com/topmate/image/upload/v1756818888/aug_25_recap/perfectly_rated_xze0tq.png',
+  
   // Default profile images
   DEFAULT_PROFILE: 'https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg',
   

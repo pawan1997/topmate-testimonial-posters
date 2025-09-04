@@ -13,6 +13,11 @@
     "build:poster": "remotion render src/index.ts TestimonialPoster out/poster.png --image-format=png",
     "build:static-bg": "remotion render src/index.ts StaticBackgroundPoster out/static-bg-poster.png --image-format=png",
     "build:aug25-top01": "remotion render src/index.ts Aug25Top01 out/aug25-top01-poster.png --image-format=png",
+    "build:aug25-top1": "remotion render src/index.ts Aug25Top1 out/aug25-top1-poster.png --image-format=png",
+    "build:aug25-top5": "remotion render src/index.ts Aug25Top5 out/aug25-top5-poster.png --image-format=png",
+    "build:aug-streak25": "remotion render src/index.ts AugStreak25 out/aug-streak25-poster.png --image-format=png",
+    "build:aug-perfect25": "remotion render src/index.ts AugPerfect25 out/aug-perfect25-poster.png --image-format=png",
+    "build:lets-connect": "remotion still src/index.ts LetsConnectPoster out/lets-connect-poster.png",
     "upgrade": "remotion upgrade",
     "clean": "rm -rf out node_modules package-lock.json && npm install"
   },
