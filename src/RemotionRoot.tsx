@@ -4,6 +4,7 @@ import {
   delayRender,
 } from 'remotion';
 import {TestimonialPoster} from './TestimonialPoster';
+import {NewLaunch} from './NewLaunch';
 import {z} from 'zod';
 
 export const RemotionRoot: React.FC = () => {
@@ -29,6 +30,24 @@ export const RemotionRoot: React.FC = () => {
           backgroundColor: "#F5F5F5",
           borderColor: "#E8B4B8",
           textColor: "#000000"
+        }}
+      />
+      <Composition
+        id="NewLaunch"
+        component={NewLaunch}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={720}
+        schema={z.object({
+          profileImage: z.string().optional().describe('URL or path to the profile image'),
+          displayName: z.string().optional().describe('Name to display below the profile image'),
+          baseImageUrl: z.string().optional().describe('URL of the base New Launch poster image'),
+        })}
+        defaultProps={{
+          profileImage: "placeholder-profile.png",
+          displayName: "Niharika Singh",
+          baseImageUrl: "https://res.cloudinary.com/topmate/image/upload/v1756983509/sharing_posters/New_Launch_2_oetgea.jpg",
         }}
       />
     </>
